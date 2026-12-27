@@ -73,6 +73,20 @@ main:focus,
   outline: none;
 }
 
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.hero-photo .photo,
+.principle-photo .photo {
+  height: 100%;
+  border-radius: 0;
+}
+
 .container {
   width: 100%;
   max-width: calc(1160px + 2 * var(--gutter));
@@ -222,6 +236,7 @@ main:focus,
 
 /* HERO */
 .hero {
+  position: relative;
   background: var(--navy);
   color: var(--off-white);
   overflow: clip;
@@ -274,14 +289,32 @@ main:focus,
   gap: 12px;
 }
 
+/* A foto mantém a proporção original para as ondas ficarem sempre sobre o microfone laranja. */
+.hero-photo,
+.principle-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  min-height: 720px;
+  aspect-ratio: 16 / 9;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+
+.hero-photo {
+  /* Em telas menores a foto desliza para a direita e abre espaço para o título. */
+  right: min(0px, calc((100vw - 1440px) * 0.46));
+}
+
 /* Ondas da crise e arco de contenção */
 .ripple {
   position: absolute;
-  top: 46%;
-  right: calc(var(--gutter) - 90px);
-  width: min(520px, 42vw);
+  top: 34.4%;
+  left: 80.1%;
+  width: 27%;
   aspect-ratio: 1;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
@@ -290,18 +323,13 @@ main:focus,
   height: 100%;
 }
 
-.ripple-ring,
-.ripple-dot {
+.ripple-ring {
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .ripple-ring {
   animation: ripple-out 900ms var(--ease) backwards;
-}
-
-.ripple-dot {
-  animation: ripple-dot 400ms var(--ease) backwards;
 }
 
 .ripple-arc {
@@ -317,13 +345,6 @@ main:focus,
   from {
     opacity: 0;
     transform: scale(0.15);
-  }
-}
-
-@keyframes ripple-dot {
-  from {
-    opacity: 0;
-    transform: scale(0);
   }
 }
 
@@ -391,7 +412,8 @@ main:focus,
   gap: 48px clamp(48px, 7vw, 104px);
 }
 
-.method-text {
+.method-text,
+.isca-text {
   position: sticky;
   top: calc(var(--nav-h) + 40px);
   align-self: start;
@@ -402,6 +424,15 @@ main:focus,
   margin: 20px 0 32px;
   font-size: 17px;
   color: var(--texto-escuro);
+}
+
+.method-photo {
+  margin-top: var(--section);
+}
+
+.method-photo .photo {
+  aspect-ratio: 21 / 9;
+  object-position: 50% 72%;
 }
 
 .phases {
@@ -514,6 +545,19 @@ main:focus,
   grid-column: span 2;
 }
 
+.product-wide .product-card {
+  position: relative;
+  padding-right: calc(50% + 24px);
+}
+
+.product-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  height: 100%;
+  border-radius: 0 15px 15px 0;
+}
+
 .product-card {
   display: flex;
   flex-direction: column;
@@ -603,6 +647,15 @@ main:focus,
   align-items: center;
 }
 
+.isca-inner {
+  align-items: start;
+}
+
+.isca-photo {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 12px;
+}
+
 .material {
   display: grid;
   grid-template-columns: 92px 1fr;
@@ -636,7 +689,9 @@ main:focus,
 
 /* FORMULÁRIO DE E-MAIL */
 .isca .email-form,
-.isca .form-success {
+.isca .form-success,
+.newsletter .email-form,
+.newsletter .form-success {
   margin-top: 32px;
 }
 
@@ -727,12 +782,19 @@ main:focus,
 
 /* PRINCÍPIO */
 .principle {
+  position: relative;
+  overflow: clip;
   padding: clamp(80px, 9vw, 128px) 0;
   background: var(--navy);
   color: var(--off-white);
 }
 
+.principle-photo {
+  min-height: 0;
+}
+
 .principle p {
+  position: relative;
   font-family: var(--serif);
   font-size: clamp(30px, 4.4vw, 58px);
   font-weight: 500;
@@ -791,6 +853,13 @@ main:focus,
 
 .guide-head.not-found {
   min-height: 70vh;
+}
+
+.guide-head-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 40px clamp(40px, 5vw, 72px);
+  align-items: center;
 }
 
 .breadcrumb {
@@ -946,7 +1015,7 @@ main:focus,
 }
 
 .guide-list {
-  max-width: 820px;
+  max-width: 980px;
 }
 
 .guide-list li + li {
@@ -954,7 +1023,10 @@ main:focus,
 }
 
 .guide-list a {
-  display: block;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: center;
   padding: 26px 0;
 }
 
@@ -1022,6 +1094,29 @@ main:focus,
 
 /* TABLET */
 @media (max-width: 960px) {
+  /* A foto vira uma faixa acima do título, com o microfone laranja à direita. */
+  .hero-photo {
+    top: var(--nav-h);
+    right: 0;
+    height: clamp(280px, 46vw, 420px);
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 35%),
+      linear-gradient(to right, transparent, #000 45%);
+    mask-image: linear-gradient(to top, transparent, #000 35%),
+      linear-gradient(to right, transparent, #000 45%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .hero-inner {
+    min-height: 0;
+    padding-top: calc(var(--nav-h) + clamp(280px, 46vw, 420px));
+  }
+
+  .guide-head-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-sub {
     max-width: 42ch;
   }
@@ -1086,17 +1181,36 @@ main:focus,
     padding: 8px 16px;
   }
 
-  .hero-inner {
-    min-height: 0;
-    padding-top: calc(var(--nav-h) + 56px);
+  /* No celular a foto dos bastidores entra acima da frase. */
+  .principle {
+    padding-top: 324px;
   }
 
-  .ripple {
-    top: 76px;
-    right: -160px;
-    width: 240px;
-    transform: none;
-    opacity: 0.6;
+  .principle-photo {
+    height: 300px;
+  }
+
+  .method-photo .photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .product-wide .product-card {
+    padding-right: 24px;
+  }
+
+  .product-photo {
+    position: static;
+    width: calc(100% + 48px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: -28px -24px 24px;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .guide-list a {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .moments ul,
@@ -1112,7 +1226,8 @@ main:focus,
     padding: 14px 0;
   }
 
-  .method-text {
+  .method-text,
+  .isca-text {
     position: static;
   }
 

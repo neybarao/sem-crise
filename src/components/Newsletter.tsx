@@ -1,5 +1,6 @@
 import React from 'react';
 import { EmailForm } from './EmailForm';
+import { Photo } from './Photo';
 
 export const Newsletter: React.FC = () => (
   <section className="newsletter" id="newsletter">
@@ -10,13 +11,18 @@ export const Newsletter: React.FC = () => (
           Toda terça de manhã: um caso do noticiário, um princípio para guardar e uma ferramenta para
           aplicar. Cinco minutos de leitura.
         </p>
+        <EmailForm
+          lista="newsletter"
+          submitLabel="Assinar a newsletter"
+          note="Sem spam. Cancele quando quiser."
+          successTitle="Inscrição feita."
+          successBody="A próxima análise chega na terça de manhã."
+        />
       </div>
-      <EmailForm
-        lista="newsletter"
-        submitLabel="Assinar a newsletter"
-        note="Sem spam. Cancele quando quiser."
-        successTitle="Inscrição feita."
-        successBody="A próxima análise chega na terça de manhã."
+      <Photo
+        name="jornais"
+        alt="Pilha de jornais dobrados ao lado de uma xícara de café."
+        sizes="(max-width: 768px) 92vw, 530px"
       />
     </div>
   </section>

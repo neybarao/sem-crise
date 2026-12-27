@@ -1,4 +1,5 @@
 import React from 'react';
+import { Photo } from './Photo';
 import { Ripple } from './Ripple';
 
 const MOMENTS = [
@@ -21,8 +22,11 @@ const MOMENTS = [
 
 export const Hero: React.FC = () => (
   <section className="hero" id="hero">
-    <div className="container hero-inner">
+    <div className="hero-photo">
+      <Photo name="coletiva" alt="" ratio="16:9" sizes="(max-width: 960px) 800px, 1600px" priority />
       <Ripple />
+    </div>
+    <div className="container hero-inner">
       <div className="hero-content">
         <p className="hero-kicker">Assessoria de comunicação de crise</p>
         <h1 className="hero-h1">

@@ -152,7 +152,7 @@ export const guideGraph = (guide: Guide) => {
         '@id': `${url}#artigo`,
         headline: guide.title,
         description: guide.description,
-        image: `${SITE_URL}/og-image.png`,
+        image: `${SITE_URL}/fotos/${guide.photo}-1248.webp`,
         datePublished: guide.published,
         dateModified: guide.updated,
         inLanguage: 'pt-BR',

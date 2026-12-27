@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GuideList } from '@/src/components/GuideList';
 import { JsonLd } from '@/src/components/JsonLd';
+import { Photo } from '@/src/components/Photo';
 import { Shell } from '@/src/components/Shell';
 import { ComunicacaoDeCrise } from '@/src/guides/ComunicacaoDeCrise';
 import { NotaOficial } from '@/src/guides/NotaOficial';
@@ -51,18 +52,21 @@ export default async function GuidePage({ params }: Props) {
       <JsonLd data={guideGraph(guide)} />
       <article>
         <header className="guide-head">
-          <div className="container">
-            <nav className="breadcrumb" aria-label="Você está em">
-              <Link href="/">Início</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/guias/">Guias</Link>
-            </nav>
-            <h1 className="guide-h1">{guide.title}</h1>
-            <p className="guide-answer">{guide.answer}</p>
-            <p className="guide-date">
-              Por Sem Crise. Atualizado em{' '}
-              <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>.
-            </p>
+          <div className="container guide-head-grid">
+            <div>
+              <nav className="breadcrumb" aria-label="Você está em">
+                <Link href="/">Início</Link>
+                <span aria-hidden="true">/</span>
+                <Link href="/guias/">Guias</Link>
+              </nav>
+              <h1 className="guide-h1">{guide.title}</h1>
+              <p className="guide-answer">{guide.answer}</p>
+              <p className="guide-date">
+                Por Sem Crise. Atualizado em{' '}
+                <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>.
+              </p>
+            </div>
+            <Photo name={guide.photo} alt="" sizes="(max-width: 960px) 92vw, 460px" priority />
           </div>
         </header>
         <div className="container">
