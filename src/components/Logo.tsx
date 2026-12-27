@@ -6,19 +6,19 @@ interface LogoProps {
 
 export const Logo: React.FC<LogoProps> = ({ size = 'md' }) => {
   const widths = {
-    sm: 140,
-    md: 170,
-    lg: 200,
+    sm: 112,
+    md: 136,
+    lg: 160,
   };
 
   return (
     <svg
       width={widths[size]}
-      viewBox="0 0 638 230"
+      viewBox="67 16 506 146"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="xMidYMid meet"
-      aria-label="Sem Crise - Assessoria de Comunicação de Crise"
+      aria-label="Sem Crise"
       role="img"
     >
       <circle cx="455" cy="80" r="32" stroke="url(#paint0_linear_7_2)" strokeWidth="2"/>

@@ -4,63 +4,49 @@ import {
   Metodo,
   Produtos,
   Isca,
-  Testimonial,
+  Principio,
   Newsletter,
   Footer,
 } from '@/src/components';
+import { MotionProvider } from '@/src/components/MotionProvider';
+import { CONTACT_EMAIL } from '@/src/lib/site';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Sem Crise',
+  description: 'Assessoria de comunicação de crise',
+  url: 'https://semcrise.com.br',
+  logo: 'https://semcrise.com.br/assets/LOGO-dark.svg',
+  sameAs: ['https://linkedin.com/company/sem-crise'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: CONTACT_EMAIL,
+  },
+  areaServed: 'BR',
+};
 
 export default function Home() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Sem Crise',
-    description: 'Assessoria estratégica de comunicação de crise',
-    url: 'https://semcrise.com.br',
-    logo: 'https://semcrise.com.br/logo.svg',
-    sameAs: ['https://linkedin.com/company/sem-crise'],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Customer Support',
-      email: 'contato@semcrise.com.br',
-    },
-    areaServed: 'BR',
-    serviceType: 'Crisis Communication Consulting',
-  };
-
-  const localBusinessData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Sem Crise',
-    description: 'Assessoria de Comunicação de Crise',
-    url: 'https://semcrise.com.br',
-    image: 'https://semcrise.com.br/logo.svg',
-    priceRange: '$$',
-    serviceArea: {
-      '@type': 'Country',
-      name: 'BR',
-    },
-  };
-
   return (
-    <>
+    <MotionProvider>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessData) }}
-      />
-      <main className="overflow-hidden">
-        <Nav />
+      <a href="#conteudo" className="skip-link">
+        Ir para o conteúdo
+      </a>
+      <Nav />
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Metodo />
         <Produtos />
         <Isca />
-        <Testimonial />
+        <Principio />
         <Newsletter />
-        <Footer />
       </main>
-    </>
+      <Footer />
+    </MotionProvider>
   );
 }

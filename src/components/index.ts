@@ -8,6 +8,6 @@ export { Hero } from './Hero';
 export { Metodo } from './Metodo';
 export { Produtos } from './Produtos';
 export { Isca } from './Isca';
-export { Testimonial } from './Testimonial';
+export { Principio } from './Principio';
 export { Newsletter } from './Newsletter';
 export { Footer } from './Footer';
