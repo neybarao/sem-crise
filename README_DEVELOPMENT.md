@@ -62,10 +62,10 @@ npm run lint
 │       ├── fonts.ts             # Local font configuration
 │       └── site.ts              # Contact email, form endpoint, nav links
 ├── public/
-│   └── fonts/                   # Variable TrueType fonts
-│       ├── Lora-VariableFont_wght.ttf
-│       ├── Lora-Italic-VariableFont_wght.ttf
-│       ├── Geist-VariableFont_wght.ttf
+│   └── fonts/                   # Variable fonts (sources in design_handoff/fonts)
+│       ├── Lora-VariableFont_wght.woff2
+│       ├── Lora-Italic-VariableFont_wght.woff2
+│       ├── Geist-VariableFont_wght.woff2
 │       ├── JetBrainsMono-VariableFont_wght.ttf
 │       └── JetBrainsMono-Italic-VariableFont_wght.ttf
 ├── design_handoff/              # Original design reference
@@ -225,6 +225,12 @@ The site is a static export, so the endpoint must be public and accept requests 
 variable: it would be visible to every visitor. Keep the key in a small serverless function.
 
 While the variable is empty, the form says the sign-up failed and shows the contact email.
+
+### SEO and guides
+- `src/lib/seo.ts` builds page metadata and JSON-LD. The brand is anonymous: never add founder or team data.
+- To add a guide: add an entry to `src/lib/guides.ts`, write the content in `src/guides/`, and map it in
+  `app/guias/[slug]/page.tsx`. The guide list and `sitemap.xml` update on their own.
+- `Product` structured data appears only for products with `checkoutUrl`.
 
 ### Product Checkout Integration
 In `Produtos.tsx`, set `checkoutUrl` on a product. The button changes from an email request to "Comprar".

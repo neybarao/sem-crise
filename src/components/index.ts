@@ -9,5 +9,6 @@ export { Metodo } from './Metodo';
 export { Produtos } from './Produtos';
 export { Isca } from './Isca';
 export { Principio } from './Principio';
+export { Perguntas } from './Perguntas';
 export { Newsletter } from './Newsletter';
 export { Footer } from './Footer';

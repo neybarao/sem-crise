@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://semcrise.com.br';
+
 export const CONTACT_EMAIL = 'contato@semcrise.com.br';
 
 /**
@@ -8,8 +10,9 @@ export const CONTACT_EMAIL = 'contato@semcrise.com.br';
 export const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? '';
 
 export const NAV_LINKS = [
-  { label: 'Método', href: '#metodo' },
-  { label: 'Ferramentas', href: '#produtos' },
-  { label: 'Gratuitos', href: '#gratuitos' },
-  { label: 'Newsletter', href: '#newsletter' },
+  { label: 'Método', href: '/#metodo' },
+  { label: 'Ferramentas', href: '/#produtos' },
+  { label: 'Gratuitos', href: '/#gratuitos' },
+  { label: 'Guias', href: '/guias/' },
+  { label: 'Newsletter', href: '/#newsletter' },
 ];

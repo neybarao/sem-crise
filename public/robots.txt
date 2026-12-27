@@ -1,6 +1,5 @@
+# Todos os buscadores e assistentes de IA podem ler o site.
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /_next
 
 Sitemap: https://semcrise.com.br/sitemap.xml
