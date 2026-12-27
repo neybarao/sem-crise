@@ -21,7 +21,7 @@ interface Tier {
   products: Product[];
 }
 
-const TIERS: Tier[] = [
+export const TIERS: Tier[] = [
   {
     name: 'Para começar',
     desc: 'Materiais curtos, para usar hoje.',

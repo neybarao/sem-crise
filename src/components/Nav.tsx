@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Logo } from './Logo';
 import { NAV_LINKS } from '@/src/lib/site';
 
@@ -32,9 +33,9 @@ export const Nav: React.FC = () => {
   return (
     <header className={`nav ${isScrolled || isOpen ? 'scrolled' : ''}`}>
       <div className="container nav-inner">
-        <a href="#hero" className="nav-logo" aria-label="Sem Crise, voltar ao início" onClick={close}>
+        <Link href="/#hero" className="nav-logo" aria-label="Sem Crise, voltar ao início" onClick={close}>
           <Logo size="sm" />
-        </a>
+        </Link>
         <nav id="menu" className={`nav-links ${isOpen ? 'open' : ''}`} aria-label="Principal">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className="nav-link" onClick={close}>
@@ -42,9 +43,9 @@ export const Nav: React.FC = () => {
             </a>
           ))}
         </nav>
-        <a href="#gratuitos" className="btn-primary nav-cta" onClick={close}>
+        <Link href="/#gratuitos" className="btn-primary nav-cta" onClick={close}>
           Receber materiais
-        </a>
+        </Link>
         <button
           ref={toggleRef}
           type="button"
