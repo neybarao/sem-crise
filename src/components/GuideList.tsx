@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { Photo } from './Photo';
 import { GUIDES } from '@/src/lib/guides';
 
 interface GuideListProps {
@@ -12,8 +13,11 @@ export const GuideList: React.FC<GuideListProps> = ({ except }) => (
     {GUIDES.filter((guide) => guide.slug !== except).map((guide) => (
       <li key={guide.slug}>
         <Link href={`/guias/${guide.slug}/`}>
-          <span className="guide-list-title">{guide.title}</span>
-          <span className="guide-list-desc">{guide.description}</span>
+          <Photo name={guide.photo} alt="" sizes="(max-width: 768px) 92vw, 280px" />
+          <span>
+            <span className="guide-list-title">{guide.title}</span>
+            <span className="guide-list-desc">{guide.description}</span>
+          </span>
         </Link>
       </li>
     ))}

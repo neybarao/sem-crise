@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
+import { Photo } from './Photo';
 import { Reveal } from './Reveal';
 
 const PHASES = [
@@ -60,6 +61,13 @@ export const Metodo: React.FC = () => {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="container method-photo">
+        <Photo
+          name="sala-de-reuniao"
+          alt="Sala de reunião vazia ao amanhecer, com viva-voz, água e caderno sobre a mesa."
+          sizes="(max-width: 1272px) 92vw, 1160px"
+        />
       </div>
     </section>
   );

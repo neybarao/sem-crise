@@ -1,4 +1,5 @@
 import React from 'react';
+import { Photo } from './Photo';
 import { Reveal } from './Reveal';
 import { CONTACT_EMAIL } from '@/src/lib/site';
 
@@ -12,7 +13,8 @@ interface Product {
   request: string;
   /** Link do checkout (Hotmart, Kiwify, Stripe). Quando existe, o botão vira "Comprar". */
   checkoutUrl?: string;
-  wide?: boolean;
+  /** Foto do cartão largo, que ocupa duas colunas. */
+  photo?: string;
 }
 
 interface Tier {
@@ -101,7 +103,7 @@ export const TIERS: Tier[] = [
         price: 'R$ 97',
         details: 'por mês ou R$ 897 por ano',
         request: 'Pedir acesso ao clube',
-        wide: true,
+        photo: 'mesa-redonda',
       },
     ],
   },
@@ -125,8 +127,16 @@ export const Produtos: React.FC = () => (
           </div>
           <div className="products-grid">
             {tier.products.map((product, i) => (
-              <Reveal key={product.id} order={i} className={product.wide ? 'product-wide' : undefined}>
+              <Reveal key={product.id} order={i} className={product.photo ? 'product-wide' : undefined}>
                 <article className="product-card" id={product.id}>
+                  {product.photo && (
+                    <Photo
+                      name={product.photo}
+                      alt=""
+                      className="product-photo"
+                      sizes="(max-width: 768px) 92vw, 380px"
+                    />
+                  )}
                   <h4 className="product-title">{product.title}</h4>
                   <p className="product-body">{product.body}</p>
                   <p className="product-price">
