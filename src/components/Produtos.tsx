@@ -1,141 +1,150 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  fadeInVariants,
-  slideInUpVariants,
-  staggerContainerVariants,
-  staggerItemVariants,
-  hoverLiftVariants,
-} from '@/src/lib/animations';
-import { useScrollReveal } from '@/src/hooks';
+import { Reveal } from './Reveal';
+import { CONTACT_EMAIL } from '@/src/lib/site';
 
-export const Produtos: React.FC = () => {
-  const { ref, isVisible } = useScrollReveal();
+interface Product {
+  id: string;
+  title: string;
+  body: string;
+  price: string;
+  details: string;
+  /** Texto do botão enquanto não há link de compra. */
+  request: string;
+  /** Link do checkout (Hotmart, Kiwify, Stripe). Quando existe, o botão vira "Comprar". */
+  checkoutUrl?: string;
+  wide?: boolean;
+}
 
-  const products = [
-    {
-      tag: 'Entrada',
-      tagClass: 'tag-entry',
-      title: 'Manual das Primeiras 24 Horas',
-      body: 'O que fazer hora a hora, quem acionar, o que nunca dizer. Inclui checklist imprimível e template de nota oficial em branco.',
-      price: 'R$ 47',
-      details: 'e-book + checklist',
-    },
-    {
-      tag: 'Entrada',
-      tagClass: 'tag-entry',
-      title: '50 Frases Proibidas do Porta-Voz',
-      body: 'As frases que destroem uma crise pela metade — e como reformular cada uma. Formato e-book curto com áudio narrado.',
-      price: 'R$ 27',
-      details: 'e-book + áudio',
-    },
-    {
-      tag: 'Entrada',
-      tagClass: 'tag-entry',
-      title: 'Diagnóstico de Vulnerabilidade',
-      body: '60 perguntas que sua empresa responde e recebe um score de risco reputacional. Formato questionário autoaplicável.',
-      price: 'R$ 67',
-      details: 'PDF editável',
-    },
-    {
-      tag: 'Essencial',
-      tagClass: 'tag-mid',
-      title: 'Protocolo Sem Crise',
-      body: 'Manual operacional completo + 15 templates editáveis. Árvore de decisão, matriz de stakeholders, scripts de coletiva, plano de comunicação interna.',
-      price: 'R$ 297',
-      details: 'manual + templates',
-    },
-    {
-      tag: 'Essencial',
-      tagClass: 'tag-mid',
-      title: 'Biblioteca de Notas Oficiais',
-      body: '40+ modelos editáveis cobrindo os cenários mais comuns: acidente de trabalho, vazamento de dados, demissão em massa, denúncia de assédio e mais.',
-      price: 'R$ 197',
-      details: '40+ modelos .docx',
-    },
-    {
-      tag: 'Essencial',
-      tagClass: 'tag-mid',
-      title: 'Gestão de Crise em Redes Sociais',
-      body: 'Como classificar uma polêmica, quando responder e quando ignorar, como lidar com perfis hostis. Banco de respostas-padrão incluído.',
-      price: 'R$ 247',
-      details: 'manual + banco de respostas',
-    },
-    {
-      tag: 'Premium',
-      tagClass: 'tag-prem',
-      title: 'Plano Sob Medida',
-      body: 'Você preenche um questionário detalhado e recebe um plano de gestão de crise personalizado para sua empresa em até 7 dias úteis.',
-      price: 'R$ 1.497',
-      details: 'entrega em 7 dias',
-    },
-    {
-      tag: 'Premium',
-      tagClass: 'tag-prem',
-      title: 'Clube Sem Crise',
-      body: 'Comunidade fechada para assessores e profissionais de comunicação. 2 materiais novos por mês + análise de caso recente do noticiário + acesso ao arquivo completo.',
-      price: 'R$ 97',
-      details: '/ mês',
-      secondary: 'ou R$ 897 / ano',
-      span: 2,
-    },
-  ];
+interface Tier {
+  name: string;
+  desc: string;
+  products: Product[];
+}
 
-  return (
-    <section className="products" id="produtos">
-      <div className="container">
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="hidden"
-          animate={isVisible ? 'visible' : 'hidden'}
-          ref={ref}
-        >
-          <motion.p className="section-eyebrow" variants={fadeInVariants}>
-            Produtos
-          </motion.p>
-          <motion.h2 className="section-h2" variants={slideInUpVariants}>
-            Ferramentas para cada fase.
-          </motion.h2>
-          <motion.p className="products-sub" variants={slideInUpVariants}>
-            Da prevenção à recuperação — materiais operacionais desenvolvidos por especialistas, acionáveis em 24–72 horas.
-          </motion.p>
-        </motion.div>
+const TIERS: Tier[] = [
+  {
+    name: 'Para começar',
+    desc: 'Materiais curtos, para usar hoje.',
+    products: [
+      {
+        id: 'manual-das-primeiras-24-horas',
+        title: 'Manual das Primeiras 24 Horas',
+        body: 'O que fazer hora a hora, quem acionar e o que nunca dizer. Inclui checklist para imprimir e modelo de nota oficial.',
+        price: 'R$ 47',
+        details: 'e-book + checklist',
+        request: 'Pedir o manual',
+      },
+      {
+        id: '50-frases-proibidas',
+        title: '50 Frases Proibidas do Porta-Voz',
+        body: 'As frases que pioram qualquer crise e como reformular cada uma. Leitura curta, com versão em áudio.',
+        price: 'R$ 27',
+        details: 'e-book + áudio',
+        request: 'Pedir o e-book',
+      },
+      {
+        id: 'diagnostico-de-vulnerabilidade',
+        title: 'Diagnóstico de Vulnerabilidade',
+        body: 'Responda a 60 perguntas sobre a sua empresa e descubra o tamanho do risco para a reputação dela.',
+        price: 'R$ 67',
+        details: 'PDF editável',
+        request: 'Pedir o diagnóstico',
+      },
+    ],
+  },
+  {
+    name: 'Para conduzir a resposta',
+    desc: 'Manuais e modelos para a equipe trabalhar.',
+    products: [
+      {
+        id: 'protocolo-sem-crise',
+        title: 'Protocolo Sem Crise',
+        body: 'O manual completo, com 15 modelos editáveis: árvore de decisão, mapa de públicos, roteiro de coletiva e plano de comunicação interna.',
+        price: 'R$ 297',
+        details: 'manual + modelos',
+        request: 'Pedir o protocolo',
+      },
+      {
+        id: 'biblioteca-de-notas-oficiais',
+        title: 'Biblioteca de Notas Oficiais',
+        body: 'Mais de 40 notas prontas para adaptar: acidente de trabalho, vazamento de dados, demissão em massa, denúncia de assédio e outras.',
+        price: 'R$ 197',
+        details: '40+ modelos .docx',
+        request: 'Pedir a biblioteca',
+      },
+      {
+        id: 'crise-em-redes-sociais',
+        title: 'Gestão de Crise em Redes Sociais',
+        body: 'Quando responder, quando ignorar e como lidar com perfis hostis. Inclui um banco de respostas para adaptar.',
+        price: 'R$ 247',
+        details: 'manual + respostas',
+        request: 'Pedir o manual',
+      },
+    ],
+  },
+  {
+    name: 'Para ter apoio contínuo',
+    desc: 'Um plano só seu ou novidades todo mês.',
+    products: [
+      {
+        id: 'plano-sob-medida',
+        title: 'Plano Sob Medida',
+        body: 'Você responde a um questionário detalhado e recebe o plano de gestão de crise da sua empresa em até 7 dias úteis.',
+        price: 'R$ 1.497',
+        details: 'em até 7 dias úteis',
+        request: 'Pedir meu plano',
+      },
+      {
+        id: 'clube-sem-crise',
+        title: 'Clube Sem Crise',
+        body: 'Comunidade fechada para assessores e profissionais de comunicação. Todo mês, dois materiais novos e a análise de um caso recente do noticiário, além de acesso ao arquivo completo.',
+        price: 'R$ 97',
+        details: 'por mês ou R$ 897 por ano',
+        request: 'Pedir acesso ao clube',
+        wide: true,
+      },
+    ],
+  },
+];
 
-        <motion.div
-          className="products-grid"
-          variants={staggerContainerVariants}
-          initial="hidden"
-          animate={isVisible ? 'visible' : 'hidden'}
-        >
-          {products.map((product, index) => (
-            <motion.div
-              key={index}
-              className="product-card"
-              style={{ gridColumn: product.span ? `span ${product.span}` : undefined }}
-              variants={staggerItemVariants}
-              initial="rest"
-              whileHover="hover"
-              custom={hoverLiftVariants}
-            >
-              <motion.div variants={hoverLiftVariants} initial="rest" whileHover="hover">
-                <span className={`product-tag ${product.tagClass}`}>{product.tag}</span>
-                <h3 className="product-title">{product.title}</h3>
-                <p className="product-body">{product.body}</p>
-                <div className="product-price">
-                  {product.price} <span>{product.details}</span>
-                </div>
-                {product.secondary && (
-                  <div style={{ fontSize: '13px', color: 'rgba(244,241,234,0.4)', marginTop: '8px' }}>
-                    {product.secondary}
-                  </div>
-                )}
-              </motion.div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+const requestHref = (title: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Tenho interesse: ${title}`)}`;
+
+export const Produtos: React.FC = () => (
+  <section className="products" id="produtos">
+    <div className="container">
+      <h2 className="section-h2">Ferramentas para cada fase da crise.</h2>
+      <p className="products-sub">
+        Do primeiro checklist ao plano completo. Escolha pelo que você precisa resolver agora.
+      </p>
+      {TIERS.map((tier) => (
+        <div className="tier" key={tier.name}>
+          <div className="tier-head">
+            <h3>{tier.name}</h3>
+            <p>{tier.desc}</p>
+          </div>
+          <div className="products-grid">
+            {tier.products.map((product, i) => (
+              <Reveal key={product.id} order={i} className={product.wide ? 'product-wide' : undefined}>
+                <article className="product-card" id={product.id}>
+                  <h4 className="product-title">{product.title}</h4>
+                  <p className="product-body">{product.body}</p>
+                  <p className="product-price">
+                    {product.price} <span>{product.details}</span>
+                  </p>
+                  <a
+                    className="product-link"
+                    href={product.checkoutUrl ?? requestHref(product.title)}
+                    aria-label={product.checkoutUrl ? `Comprar ${product.title}` : `${product.request}: ${product.title}`}
+                  >
+                    {product.checkoutUrl ? 'Comprar' : product.request}
+                  </a>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+);

@@ -47,16 +47,20 @@ npm run lint
 │   │   ├── Input.tsx            # Form input field
 │   │   ├── Logo.tsx             # Logo with SVG motif
 │   │   ├── Nav.tsx              # Fixed navigation (scroll-aware)
-│   │   ├── Hero.tsx             # Hero section with stats
+│   │   ├── Hero.tsx             # Hero + shortcuts by crisis moment
+│   │   ├── Ripple.tsx           # Animated ripple / containment motif
 │   │   ├── Metodo.tsx           # 3-step methodology section
 │   │   ├── Produtos.tsx         # Product/service cards with pricing
 │   │   ├── Isca.tsx             # Lead magnet (free resources)
-│   │   ├── Testimonial.tsx      # Customer quote
+│   │   ├── Principio.tsx        # Brand principle statement
+│   │   ├── EmailForm.tsx        # Shared email form (validation, sending, success, failure)
+│   │   ├── Reveal.tsx           # Scroll entrance (400ms, once)
 │   │   ├── Newsletter.tsx       # Email subscription form
 │   │   ├── Footer.tsx           # Footer with links
 │   │   └── index.ts             # Component exports
 │   └── lib/
-│       └── fonts.ts             # Local font configuration
+│       ├── fonts.ts             # Local font configuration
+│       └── site.ts              # Contact email, form endpoint, nav links
 ├── public/
 │   └── fonts/                   # Variable TrueType fonts
 │       ├── Lora-VariableFont_wght.ttf
@@ -175,31 +179,28 @@ import { Button } from '@/src/components';
 ### 2. Hero
 - Full viewport height
 - Decorative SVG motif (concentric circles with gradient)
-- Statistics strip with 3 KPIs
+- Shortcuts by moment: prepare, crisis started, worst is over
 - Two CTA buttons
 - Responsive typography with `clamp()`
 
 ### 3. Método (Method)
 - 2-column layout (text + steps)
-- 3 numbered steps with descriptions
+- 3 phases on a timeline that fills on scroll
 - Light background
 
 ### 4. Produtos (Products)
 - 3-column grid of service cards
-- Badge variants for tier classification
-- Pricing and feature lists
+- Grouped by need, with price and one action per product
 - Premium card spans 2 columns
 - Interactive hover effects
 
 ### 5. Isca (Lead Magnet)
 - Email capture form
 - 4 free resources preview
-- Form submission handling (currently logs to console)
-- Confirmation message on submit
+- Confirmation only after the endpoint accepts the email
 
-### 6. Testimonial
-- Centered quote
-- Attribution
+### 6. Princípio
+- Brand principle in large type
 
 ### 7. Newsletter
 - Email subscription form
@@ -216,50 +217,17 @@ import { Button } from '@/src/components';
 ## Adding Features
 
 ### Email Integration (Isca & Newsletter)
-Currently, form submissions are logged to console. To integrate with MailerLite or Brevo:
+Both forms use `EmailForm.tsx`, which sends `POST { email, lista }` as JSON to
+`NEXT_PUBLIC_LEAD_ENDPOINT` (`lista` is `materiais` or `newsletter`).
 
-1. **Isca.tsx** (line 24-28):
-   ```tsx
-   const handleSubmit = async (e: React.FormEvent) => {
-     e.preventDefault();
-     // Call your email service API
-     // await mailerliteApi.subscribe(email);
-     setSubmitted(true);
-   };
-   ```
+The site is a static export, so the endpoint must be public and accept requests from
+`semcrise.com.br` (CORS). Never put a MailerLite or Brevo API key in a `NEXT_PUBLIC_`
+variable: it would be visible to every visitor. Keep the key in a small serverless function.
 
-2. **Newsletter.tsx** (line 12-18):
-   Same pattern as Isca component.
-
-### API Integration Example
-```tsx
-// src/lib/mailerlite.ts
-export async function subscribeEmail(email: string) {
-  const response = await fetch('https://connect.mailerlite.com/api/subscribers', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${process.env.MAILERLITE_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ email }),
-  });
-  return response.json();
-}
-```
+While the variable is empty, the form says the sign-up failed and shows the contact email.
 
 ### Product Checkout Integration
-Products section has "Consultar" buttons ready for checkout integration (Stripe, Hotmart, Kiwify).
-
-Update `Produtos.tsx` line 95:
-```tsx
-<Button
-  variant="primary"
-  size="sm"
-  onClick={() => redirectToCheckout(product.id)}
->
-  Consultar
-</Button>
-```
+In `Produtos.tsx`, set `checkoutUrl` on a product. The button changes from an email request to "Comprar".
 
 ---
 
@@ -273,7 +241,7 @@ vercel
 
 Environment variables:
 ```env
-NEXT_PUBLIC_MAILERLITE_API_KEY=your_key
+NEXT_PUBLIC_LEAD_ENDPOINT=https://...
 NEXT_PUBLIC_GA_ID=your_ga_id
 ```
 
@@ -317,7 +285,7 @@ NEXT_PUBLIC_GA_ID=your_ga_id
 ```env
 NEXT_PUBLIC_SITE_URL=https://semcrise.com.br
 NEXT_PUBLIC_ANALYTICS_ID=
-MAILERLITE_API_KEY=
+NEXT_PUBLIC_LEAD_ENDPOINT=
 ```
 
 ---
