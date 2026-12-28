@@ -1,4 +1,5 @@
 import React from 'react';
+import { PillLink } from './PillLink';
 import { Reveal } from './Reveal';
 import { CONTACT_EMAIL } from '@/src/lib/site';
 
@@ -111,8 +112,8 @@ const requestHref = (title: string) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Tenho interesse: ${title}`)}`;
 
 export const Produtos: React.FC = () => (
-  <section className="products" id="produtos">
-    <div className="container">
+  <section className="products panel panel-dark" id="produtos">
+    <div className="panel-inner">
       <h2 className="section-h2">Ferramentas para cada fase da crise.</h2>
       <p className="products-sub">
         Do primeiro checklist ao plano completo. Escolha pelo que você precisa resolver agora.
@@ -132,13 +133,13 @@ export const Produtos: React.FC = () => (
                   <p className="product-price">
                     {product.price} <span>{product.details}</span>
                   </p>
-                  <a
-                    className="product-link"
+                  <PillLink
+                    size="sm"
                     href={product.checkoutUrl ?? requestHref(product.title)}
-                    aria-label={product.checkoutUrl ? `Comprar ${product.title}` : `${product.request}: ${product.title}`}
+                    aria-label={`${product.checkoutUrl ? 'Comprar' : product.request}: ${product.title}`}
                   >
                     {product.checkoutUrl ? 'Comprar' : product.request}
-                  </a>
+                  </PillLink>
                 </article>
               </Reveal>
             ))}
