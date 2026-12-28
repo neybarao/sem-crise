@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GuideList } from '@/src/components/GuideList';
 import { JsonLd } from '@/src/components/JsonLd';
+import { PillLink } from '@/src/components/PillLink';
 import { Shell } from '@/src/components/Shell';
 import { ComunicacaoDeCrise } from '@/src/guides/ComunicacaoDeCrise';
 import { NotaOficial } from '@/src/guides/NotaOficial';
@@ -71,12 +72,10 @@ export default async function GuidePage({ params }: Props) {
           </div>
         </div>
       </article>
-      <section className="guide-next" aria-label="Próximo passo">
-        <div className="container guide-next-inner">
+      <section className="guide-next panel panel-dark" aria-label="Próximo passo">
+        <div className="panel-inner guide-next-inner">
           <p>{guide.next.text}</p>
-          <a href={guide.next.href} className="btn-primary">
-            {guide.next.label}
-          </a>
+          <PillLink href={guide.next.href}>{guide.next.label}</PillLink>
         </div>
       </section>
       <section className="container guide-index">

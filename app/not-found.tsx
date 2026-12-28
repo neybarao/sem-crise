@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PillLink } from '@/src/components/PillLink';
 import { Shell } from '@/src/components/Shell';
 
 export const metadata = { title: 'Página não encontrada | Sem Crise' };
@@ -13,10 +14,10 @@ export default function NotFound() {
             O endereço mudou ou não existe. Volte ao início ou procure nos guias.
           </p>
           <div className="hero-btns">
-            <Link href="/" className="btn-primary">
+            <PillLink href="/">
               Voltar ao início
-            </Link>
-            <Link href="/guias/" className="btn-ghost">
+            </PillLink>
+            <Link href="/guias/" className="text-link">
               Ver os guias
             </Link>
           </div>

@@ -1,7 +1,5 @@
-'use client';
-
-import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll } from 'framer-motion';
+import React from 'react';
+import { PillLink } from './PillLink';
 import { Reveal } from './Reveal';
 
 const PHASES = [
@@ -25,42 +23,31 @@ const PHASES = [
   },
 ];
 
-export const Metodo: React.FC = () => {
-  const ref = useRef<HTMLOListElement>(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
-
-  return (
-    <section className="method" id="metodo">
-      <div className="container method-grid">
-        <div className="method-text">
-          <h2 className="section-h2">Protocolo antes do pânico.</h2>
-          <p>
-            Na crise, improvisar custa caro: cada resposta apressada aumenta o estrago. O Método Sem
-            Crise organiza o trabalho em três momentos, para que a próxima decisão já esteja pronta
-            quando você precisar dela.
-          </p>
-          <a href="#produtos" className="btn-primary">
-            Ver as ferramentas
-          </a>
-        </div>
-        <ol className="phases" ref={ref}>
-          <motion.span
-            className="phases-progress"
-            aria-hidden="true"
-            style={reduceMotion ? undefined : { scaleY: scrollYProgress }}
-          />
-          {PHASES.map((phase) => (
-            <li key={phase.id} id={phase.id} className="phase">
-              <Reveal>
-                <p className="phase-when">{phase.when}</p>
-                <h3 className="phase-title">{phase.title}</h3>
-                <p className="phase-body">{phase.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+export const Metodo: React.FC = () => (
+  <section className="method" id="metodo">
+    <div className="container">
+      <div className="section-head">
+        <h2 className="section-h2">Protocolo antes do pânico.</h2>
+        <p className="section-lead">
+          Na crise, improvisar custa caro: cada resposta apressada aumenta o estrago. O Método Sem
+          Crise organiza o trabalho em três momentos, para que a próxima decisão já esteja pronta
+          quando você precisar dela.
+        </p>
       </div>
-    </section>
-  );
-};
+      <ol className="phases">
+        {PHASES.map((phase, i) => (
+          <li key={phase.id} id={phase.id}>
+            <Reveal order={i} className="phase">
+              <p className="phase-when">{phase.when}</p>
+              <h3 className="phase-title">{phase.title}</h3>
+              <p className="phase-body">{phase.body}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+      <div className="section-action">
+        <PillLink href="#produtos">Ver as ferramentas</PillLink>
+      </div>
+    </div>
+  </section>
+);

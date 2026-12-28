@@ -53,8 +53,8 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
 ];
 
 export const Perguntas: React.FC = () => (
-  <section className="questions" id="perguntas">
-    <div className="container">
+  <section className="questions panel panel-light" id="perguntas">
+    <div className="panel-inner">
       <h2 className="section-h2">Dúvidas comuns sobre comunicação de crise</h2>
       <div className="questions-grid">
         {QUESTIONS.map(({ question, answer }) => (

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { PillArrow } from './PillLink';
 import { CONTACT_EMAIL, LEAD_ENDPOINT } from '@/src/lib/site';
 
 interface EmailFormProps {
@@ -89,8 +90,9 @@ export const EmailForm: React.FC<EmailFormProps> = ({
           aria-describedby={`${id}-help`}
           onChange={() => fieldError && setFieldError('')}
         />
-        <button type="submit" className="btn-primary" aria-disabled={status === 'sending'}>
-          {status === 'sending' ? 'Enviando…' : submitLabel}
+        <button type="submit" className="pill" aria-disabled={status === 'sending'}>
+          <span>{status === 'sending' ? 'Enviando…' : submitLabel}</span>
+          <PillArrow />
         </button>
       </div>
       <div id={`${id}-help`} className="form-help" aria-live="polite">

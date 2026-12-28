@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Logo } from './Logo';
+import { PillLink } from './PillLink';
 import { NAV_LINKS } from '@/src/lib/site';
 
 export const Nav: React.FC = () => {
@@ -43,9 +44,9 @@ export const Nav: React.FC = () => {
             </a>
           ))}
         </nav>
-        <Link href="/#gratuitos" className="btn-primary nav-cta" onClick={close}>
+        <PillLink href="/#gratuitos" size="sm" className="nav-cta" onClick={close}>
           Receber materiais
-        </Link>
+        </PillLink>
         <button
           ref={toggleRef}
           type="button"
