@@ -430,6 +430,7 @@ main:focus,
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.035em;
+  white-space: nowrap;
 }
 
 /* Recorte na base do painel, com os atalhos por momento */
@@ -1173,6 +1174,7 @@ main:focus,
 
   .hero-note-end {
     bottom: 116px;
+    max-width: 19ch;
   }
 }
 
@@ -1240,13 +1242,24 @@ main:focus,
     overflow: hidden;
   }
 
+  .hero-photo::after {
+    background: linear-gradient(rgba(10, 10, 10, 0.5), transparent 40%),
+      linear-gradient(transparent 60%, rgba(10, 10, 10, 0.85) 92%);
+  }
+
   .hero-note-start {
-    top: 28px;
+    top: 24px;
+  }
+
+  .hero-figure {
+    margin-bottom: 8px;
+    font-size: 46px;
   }
 
   .hero-note-end {
     top: calc(min(128vw, 620px) - 28px);
     bottom: auto;
+    max-width: 25ch;
     transform: translateY(-100%);
   }
 

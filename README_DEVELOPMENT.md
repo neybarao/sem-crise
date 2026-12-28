@@ -48,7 +48,8 @@ npm run lint
 │   │   ├── Logo.tsx             # Logo with SVG motif
 │   │   ├── Nav.tsx              # Fixed navigation (scroll-aware)
 │   │   ├── Hero.tsx             # Hero + shortcuts by crisis moment
-│   │   ├── Ripple.tsx           # Animated ripple / containment motif
+│   │   ├── HeroPhoto.tsx        # Hero photo with gentle zoom on scroll
+│   │   ├── PillLink.tsx         # Arrow pill, the site's main button
 │   │   ├── Metodo.tsx           # 3-step methodology section
 │   │   ├── Produtos.tsx         # Product/service cards with pricing
 │   │   ├── Isca.tsx             # Lead magnet (free resources)
@@ -170,6 +171,9 @@ import { Button } from '@/src/components';
 
 ## Sections & Features
 
+The site uses a black and white visual language (December 2026) that replaces the navy and orange
+palette in `design_handoff/`. The current tokens are at the top of `app/globals.css`.
+
 ### 1. Navigation
 - Fixed header (68px height)
 - Transparent at top, opaque on scroll (40px threshold)
@@ -178,14 +182,14 @@ import { Button } from '@/src/components';
 
 ### 2. Hero
 - Full viewport height
-- Decorative SVG motif (concentric circles with gradient)
+- Rounded photo panel with a notch at the base for the shortcuts
 - Shortcuts by moment: prepare, crisis started, worst is over
 - Two CTA buttons
 - Responsive typography with `clamp()`
 
 ### 3. Método (Method)
 - 2-column layout (text + steps)
-- 3 phases on a timeline that fills on scroll
+- 3 phase cards, with the decisive one in black
 - Light background
 
 ### 4. Produtos (Products)
@@ -271,7 +275,7 @@ NEXT_PUBLIC_GA_ID=your_ga_id
 
 - Semantic HTML structure
 - ARIA labels on interactive elements
-- Focus states with orange outline
+- Visible focus outline
 - Keyboard navigation support
 - Sufficient color contrast (WCAG AA)
 

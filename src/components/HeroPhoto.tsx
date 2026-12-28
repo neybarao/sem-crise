@@ -15,9 +15,10 @@ export const HeroPhoto: React.FC = () => {
       <motion.picture style={reduceMotion ? undefined : { scale }}>
         <source
           type="image/webp"
-          srcSet="/fotos/topo-800.webp 800w, /fotos/topo-1536.webp 1536w"
+          srcSet="/fotos/topo-900.webp 900w, /fotos/topo-1536.webp 1536w"
           sizes="(max-width: 768px) 160vw, 100vw"
         />
+        {/* eslint-disable-next-line @next/next/no-img-element -- export estático, versões já otimizadas */}
         <img src="/fotos/topo-1536.jpg" alt="" width={1536} height={1024} fetchPriority="high" />
       </motion.picture>
     </div>
