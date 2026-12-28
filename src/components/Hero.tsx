@@ -56,12 +56,12 @@ export const Hero: React.FC = () => (
     <div className="hero-panel">
       <HeroPhoto />
       <div className="hero-note hero-note-start">
-        <p className="hero-figure">24h</p>
-        <p>As primeiras horas definem o tamanho do estrago.</p>
+        <p className="hero-figure">3 fases</p>
+        <p>Prevenção, resposta e recuperação.</p>
       </div>
       <div className="hero-note hero-note-end">
         <p className="hero-note-title">Método Sem Crise</p>
-        <p>Prevenção, resposta e recuperação em um só protocolo.</p>
+        <p>A próxima decisão pronta antes de você precisar dela.</p>
       </div>
       <nav className="moments" aria-labelledby="moments-title">
         <Shoulder side="left" />

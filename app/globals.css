@@ -418,7 +418,8 @@ main:focus,
 
 .hero-figure {
   margin-bottom: 14px;
-  font-size: clamp(56px, 6.4vw, 96px);
+  font-size: clamp(56px, 6vw, 88px);
+  white-space: nowrap;
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.055em;
